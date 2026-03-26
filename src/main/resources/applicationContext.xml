@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans
+        http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- Prototype Bean: Logs are added in constructor
+        Spring will autowire dependencies based on bean type (class name).
+        <context:annotation-config/> -annotation based in xml but we need to provide xml namespace
+    -->
+<bean id="department" class="com.DEMO.SpringDEMO.Department" scope="prototype" autowire="byType">
+    <!-- constructor injection -->
+    <!-- order matters unless you specify the index or name.-->
+    <!--Spring will autowire dependencies based on bean ID.-->
+    <constructor-arg index="0" value="IT"/>
+    <constructor-arg index="1" value="Bangalore"/>
+</bean>
+
+
+
+    <!--Spring calls setters by property name, not by order.-->
+    <!-- Singleton Bean -->
+    <bean id="employee" class="com.DEMO.SpringDEMO.Employee" scope="singleton" autowire="byName">
+        <property name="name" value="Pravallika"/>
+        <property name="id" value="121"/>
+        <property name="department" ref="department"/>
+
+    </bean>
+
+    <!-- Service Bean: Lifecycle + Setter Injection -->
+    <bean id="salaryInterface" class="com.DEMO.SpringDEMO.service.SalaryServiceImpl"
+          init-method="init" destroy-method="cleanUp">
+        <property name="employee" ref="employee"/>
+        <property name="baseSalary" value="45000"/>
+        
+    </bean>
+
+</beans>
